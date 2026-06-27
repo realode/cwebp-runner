@@ -1,0 +1,80 @@
+{
+  "name": "cwebp-runner",
+  "displayName": "cwebp Runner",
+  "description": "Batch convert selected images to WebP using the cwebp binary.",
+  "version": "1.0.0",
+  "publisher": "realode",
+  "homepage": "https://realode.co",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/realode/cwebp-runner"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onCommand:cwebpRunner.convert"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "cwebpRunner.convert",
+        "title": "Convert to WebP"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "cwebpRunner.convert",
+          "when": "resourceScheme == file",
+          "group": "7_modification"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "cwebp Runner",
+      "properties": {
+        "cwebpRunner.binaryPath": {
+          "type": "string",
+          "default": "cwebp",
+          "description": "Path to the cwebp binary."
+        },
+        "cwebpRunner.defaultArgs": {
+          "type": "array",
+          "default": ["-q", "80", "-mt"],
+          "items": {
+            "type": "string"
+          },
+          "description": "Arguments passed to cwebp before input/output arguments."
+        },
+        "cwebpRunner.skipIfExists": {
+          "type": "boolean",
+          "default": true,
+          "description": "Skip conversion when the target .webp file already exists."
+        },
+        "cwebpRunner.supportedExtensions": {
+          "type": "array",
+          "default": [".png", ".jpg", ".jpeg", ".tif", ".tiff"],
+          "items": {
+            "type": "string"
+          },
+          "description": "Source file extensions that should be accepted by the converter."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.5.4",
+    "vsce": "^2.15.0"
+  }
+}
